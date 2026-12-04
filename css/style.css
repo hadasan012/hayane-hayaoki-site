@@ -119,3 +119,8 @@ main { padding: 0 24px 120px; }
   .detail p { font-size: 16px; text-align: left; }
   .related-title { font-size: 26px; margin-bottom: 16px; }
 }
+
+/* フッター */
+body { display: flex; flex-direction: column; }
+main { flex: 1; }
+.footer { padding: 24px 16px; text-align: center; font-size: 14px; }
