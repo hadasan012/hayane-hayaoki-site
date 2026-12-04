@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>早寝早起き研究所</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="top">
+  <header class="header"><a class="logo" href="index.html">早寝早起き研究所</a></header>
+  <main>
+    <p class="intro">このサイトは、<wbr>早寝早起きに苦戦しているすべての人に向けて<br>早寝早起きのコツをまとめているサイトです。<br>管理人も早寝早起きに苦戦しているひとり。<br>早寝早起きのコツはたくさんあるので、<br>それらをまとめたサイトがあればいいなと思って<br>このサイトを作りました。</p>
+    <div class="downs" aria-hidden="true"><span></span><span></span></div>
+    <h1 class="question">あなたはどっちの<br>お悩み羊さん？</h1>
+    <nav class="choices">
+      <a class="pill morning" href="hayaoki.html"><span>早起きがしたい</span><span class="arrow" aria-hidden="true"></span></a>
+      <a class="pill night" href="hayane.html"><span>早寝がしたい</span><span class="arrow" aria-hidden="true"></span></a>
+    </nav>
+    <section class="calc">
+      <h2>何時に寝ればいい？</h2>
+      <label>起きたい時刻<input type="time" id="wake" value="07:00"></label>
+      <label>眠りたい時間
+        <select id="hours">
+          <option value="6">6時間</option>
+          <option value="7" selected>7時間</option>
+          <option value="8">8時間</option>
+        </select>
+      </label>
+      <p class="result" aria-live="polite">布団に入る目安<strong id="bedtime">--:--</strong></p>
+      <p class="note">寝つくまでの時間を15分として計算しています。必要な睡眠時間には個人差があります。</p>
+    </section>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>

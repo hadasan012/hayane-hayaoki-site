@@ -1,0 +1,121 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #4d4d61; --card: #838391; --arrow: #d9d9d9; }
+body { min-height: 100vh; background: var(--bg); color: #fff; line-height: 1.6; text-align: center;
+  font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif; }
+body.morning-page { background: linear-gradient(#b8e1ff, var(--bg) 192px) no-repeat var(--bg); background-size: 100% 192px; }
+body.night-page { background: linear-gradient(#161324, var(--bg) 192px) no-repeat var(--bg); background-size: 100% 192px; }
+a { color: #fff; text-decoration: none; }
+a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.header { padding: 32px 54px 0; text-align: left; height: 170px; }
+.logo { font-size: 36px; font-weight: 900; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
+main { padding: 0 24px 120px; }
+
+/* ボタン */
+.pill { display: flex; align-items: center; justify-content: center; gap: 24px; width: 100%; min-height: 174px;
+  padding: 16px 20px; border-radius: 999px; background: var(--card); font-size: 24px; transition: filter .2s; }
+.pill:hover { filter: brightness(1.12); }
+.arrow, .downs span { flex: none; background: var(--arrow); -webkit-mask: var(--shape) center / contain no-repeat; mask: var(--shape) center / contain no-repeat; }
+.arrow { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 40'%3E%3Cpath d='M7 8 25 20 7 32Z' stroke='black' stroke-width='12' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.downs span { --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath d='M8 7H32L20 25Z' stroke='black' stroke-width='12' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.arrow { width: 32px; height: 40px; }
+
+/* トップ */
+.intro { margin-top: 98px; font-size: 36px; line-height: 52px; }
+.downs { display: grid; justify-items: center; gap: 58px; margin-top: 90px; }
+.downs span { width: 40px; height: 32px; }
+.question { margin-top: 87px; font-size: 36px; font-weight: 400; line-height: 52px; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 226px; max-width: 1004px; margin: 60px auto 0; }
+.choices .pill { min-height: 173px; }
+.morning { background: #6e7b91; }
+.night { background: #3c3c4f; }
+.top main { padding-bottom: 152px; }
+
+/* 一覧 */
+.list-title { font-size: 36px; font-weight: 400; line-height: 52px; margin-bottom: -1px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 45px 32px; max-width: 1232px; margin: 0 auto; }
+.grid .pill:nth-child(3n+2) { position: relative; top: 77px; }
+.grid .pill { padding: 16px 12px; gap: 16px; }
+.grid .pill:nth-child(8) { grid-column: 3; top: 0; }
+
+/* 詳細 */
+.header + main .detail { padding-top: 80px; }
+.detail h1 { font-size: 40px; font-weight: 900; }
+.detail p { margin-top: 32px; font-size: 20px; }
+.back { display: block; max-width: 303px; margin: 57px auto 0; padding: 17px; border-radius: 999px; background: var(--card); font-size: 20px; }
+.related-title { margin-top: 60px; margin-bottom: 7px; font-size: 36px; font-weight: 900; }
+
+/* 一覧に戻る：ホバー */
+.back { transition: filter .2s; }
+.back:hover { filter: brightness(1.12); }
+
+/* 一覧：0.1秒ずつ順番に浮き上がる */
+@keyframes float-up { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+.grid:not(.related) .pill { animation: float-up .6s ease-out backwards; }
+.grid:not(.related) .pill:nth-child(2) { animation-delay: 0.1s; }
+.grid:not(.related) .pill:nth-child(3) { animation-delay: 0.2s; }
+.grid:not(.related) .pill:nth-child(4) { animation-delay: 0.3s; }
+.grid:not(.related) .pill:nth-child(5) { animation-delay: 0.4s; }
+.grid:not(.related) .pill:nth-child(6) { animation-delay: 0.5s; }
+.grid:not(.related) .pill:nth-child(7) { animation-delay: 0.6s; }
+.grid:not(.related) .pill:nth-child(8) { animation-delay: 0.7s; }
+@media (prefers-reduced-motion: reduce) {
+  .grid:not(.related) .pill { animation: none; }
+}
+
+/* 下向き三角形：ふわふわ */
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 10px; } }
+.downs span { animation: bob 1.8s ease-in-out infinite; }
+.downs span:nth-child(2) { animation-delay: .2s; }
+
+/* ホバー：ボタンが浮き、三角形が右へ */
+.pill, .back { transition: filter .2s, translate .2s, box-shadow .2s; }
+.arrow { transition: translate .2s; }
+.pill:hover, .pill:focus-visible, .back:hover, .back:focus-visible { translate: 0 -6px; box-shadow: 0 10px 20px rgb(0 0 0 / .25); }
+.pill:hover .arrow, .pill:focus-visible .arrow { translate: 8px 0; }
+
+/* 就寝時刻の計算 */
+.calc { max-width: 520px; margin: 96px auto 0; padding: 40px 32px; border-radius: 48px; background: #3c3c4f; }
+.calc h2 { font-size: 28px; font-weight: 900; margin-bottom: 24px; }
+.calc label { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 16px; font-size: 18px; }
+.calc input, .calc select { width: 160px; height: 48px; padding: 0 16px; border: 0; border-radius: 999px; font: inherit; background: #fff; color: #222; }
+.result { margin-top: 32px; font-size: 18px; }
+.result strong { display: block; font-size: 56px; }
+.note { margin-top: 8px; font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .downs span { animation: none; }
+  .pill, .back, .arrow { transition: none; }
+}
+
+/* タブレット */
+@media (max-width: 1023px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .grid .pill:nth-child(n) { top: 0; grid-column: auto; }
+  .list-title { margin-bottom: 24px; }
+  .choices { gap: 24px; }
+  .intro { font-size: 24px; line-height: 1.9; }
+}
+/* スマホ */
+@media (max-width: 639px) {
+  .header { height: 110px; padding: 24px 20px 0; }
+  .logo { font-size: 24px; }
+  .calc { margin-top: 56px; padding: 32px 20px; border-radius: 32px; }
+  .calc h2 { font-size: 22px; }
+  .calc input, .calc select { width: 156px; padding: 0 12px; }
+  main { padding: 0 20px 64px; }
+  .top main { padding-bottom: 64px; }
+  .grid, .choices { grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 420px; }
+  .choices { margin: 32px auto 0; }
+  .pill, .choices .pill { min-height: 96px; font-size: 18px; gap: 16px; }
+  .arrow { width: 22px; height: 28px; }
+  .intro { margin-top: 24px; font-size: 16px; }
+  .intro br { display: none; }
+  .intro { text-align: left; }
+  .downs { gap: 24px; margin-top: 40px; }
+  .question { margin-top: 40px; font-size: 24px; line-height: 1.6; }
+  .list-title { font-size: 26px; }
+  .header + main .detail { padding-top: 32px; }
+  .detail h1 { font-size: 26px; }
+  .detail p { font-size: 16px; text-align: left; }
+  .related-title { font-size: 26px; margin-bottom: 16px; }
+}
